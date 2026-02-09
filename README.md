@@ -10,6 +10,11 @@
 6. Документация по архитектуре и API — [docs/07_Документация/](docs/07_Документация/)
 7. [Тест-сьют Postman](postman/) и [api-tests.http](api-tests.http)
 
+9. <img width="821" height="510" alt="image" src="https://github.com/user-attachments/assets/0c287079-61c1-49dc-b489-635c3ecaf878" />
+<img width="1485" height="899" alt="image" src="https://github.com/user-attachments/assets/83ee863c-8ffe-493a-9fc1-4bef78aaadcb" />
+
+
+
 ---
 
 ## Запуск
