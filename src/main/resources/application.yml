@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: flower-shop
+
+  datasource:
+    url: jdbc:h2:mem:flowershop;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    database-platform: org.hibernate.dialect.H2Dialect
+
+logging:
+  level:
+    root: INFO
+    flowershop: DEBUG
+    org.hibernate.SQL: DEBUG
+
+---
+# PostgreSQL: раскомментируйте блок ниже, укажите url, username, password
+# spring:
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/flowershop
+#     username: postgres
+#     password: postgres
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
+#     hibernate:
+#       ddl-auto: update

@@ -1,0 +1,252 @@
+### Тесты API (IntelliJ)
+
+@host = http://localhost:8080
+
+### ========== Категории ==========
+
+### Список категорий
+GET {{host}}/api/categories
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Ответ — массив", function() {
+        var json = response.body.json();
+        client.assert(Array.isArray(json));
+    });
+%}
+
+### Получить категорию по id
+GET {{host}}/api/categories/1
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть id и code", function() {
+        var json = response.body.json();
+        client.assert(json.hasOwnProperty("id"));
+        client.assert(json.hasOwnProperty("code"));
+    });
+%}
+
+### Создать категорию
+POST {{host}}/api/categories
+Content-Type: application/json
+
+{"name": "Тест категория", "code": "TEST_CAT"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    var json = response.body.json();
+    if (json && json.id) client.global.set("categoryId", json.id);
+%}
+
+### Обновить категорию (подставить id созданной или использовать 5)
+PUT {{host}}/api/categories/{{categoryId}}
+Content-Type: application/json
+
+{"name": "Тест категория (обновлено)", "code": "TEST_CAT"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+%}
+
+### Удалить категорию
+DELETE {{host}}/api/categories/{{categoryId}}
+
+> {%
+    client.test("Статус 200 или 204", function() {
+        client.assert(response.status === 200 || response.status === 204);
+    });
+%}
+
+### ========== Клиенты ==========
+
+### Список клиентов
+GET {{host}}/api/clients
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Ответ — массив", function() {
+        client.assert(Array.isArray(response.body.json()));
+    });
+%}
+
+### Получить клиента по id
+GET {{host}}/api/clients/1
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть fullName и phone", function() {
+        var json = response.body.json();
+        client.assert(json.hasOwnProperty("fullName"));
+        client.assert(json.hasOwnProperty("phone"));
+    });
+%}
+
+### Создать клиента
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{"fullName": "Тестов Тест", "phone": "+7 999 000-00-00", "email": "test@test.ru", "address": "ул. Тестовая, 1"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    var json = response.body.json();
+    if (json && json.id) client.global.set("clientId", json.id);
+%}
+
+### Обновить клиента
+PUT {{host}}/api/clients/{{clientId}}
+Content-Type: application/json
+
+{"fullName": "Тестов Тест Обновлён", "phone": "+7 999 000-00-01", "email": "upd@test.ru", "address": "ул. Тестовая, 2"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+%}
+
+### ========== Товары ==========
+
+### Список товаров
+GET {{host}}/api/products?page=0&size=20
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть content (страница)", function() {
+        client.assert(response.body.json().hasOwnProperty("content"));
+    });
+%}
+
+### Получить товар по id
+GET {{host}}/api/products/1
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть name и price", function() {
+        var json = response.body.json();
+        client.assert(json.hasOwnProperty("name"));
+        client.assert(json.hasOwnProperty("price"));
+    });
+%}
+
+### Создать товар
+POST {{host}}/api/products
+Content-Type: application/json
+
+{"name": "Товар для теста", "categoryId": 1, "price": 100, "stockQty": 50, "descr": "Описание"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    var json = response.body.json();
+    if (json && json.id) client.global.set("productId", json.id);
+%}
+
+### Обновить товар
+PUT {{host}}/api/products/{{productId}}
+Content-Type: application/json
+
+{"name": "Товар для теста (обновлён)", "categoryId": 1, "price": 120, "stockQty": 40, "descr": "Новое описание"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+%}
+
+### Удалить товар
+DELETE {{host}}/api/products/{{productId}}
+
+> {%
+    client.test("Статус 200 или 204", function() {
+        client.assert(response.status === 200 || response.status === 204);
+    });
+%}
+
+### ========== Заказы ==========
+
+### Список заказов
+GET {{host}}/api/orders?page=0&size=20
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть content", function() {
+        client.assert(response.body.json().hasOwnProperty("content"));
+    });
+%}
+
+### Создать заказ
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "deliveryAddr": "ул. Цветочная, д. 1",
+  "deliveryDate": "2025-06-01T14:00:00",
+  "items": [
+    {"productId": 1, "quantity": 2},
+    {"productId": 2, "quantity": 3}
+  ]
+}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Статус заказа NEW", function() {
+        client.assert(response.body.json().status === "NEW");
+    });
+    var json = response.body.json();
+    if (json && json.id) client.global.set("orderId", json.id);
+%}
+
+### Получить заказ по id
+GET {{host}}/api/orders/{{orderId}}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Есть client и items", function() {
+        var json = response.body.json();
+        client.assert(json.hasOwnProperty("client"));
+        client.assert(json.hasOwnProperty("items"));
+    });
+%}
+
+### Изменить статус заказа
+PATCH {{host}}/api/orders/{{orderId}}/status
+Content-Type: application/json
+
+{"status": "CONFIRMED"}
+
+> {%
+    client.test("Статус 200", function() {
+        client.assert(response.status === 200);
+    });
+    client.test("Статус CONFIRMED", function() {
+        client.assert(response.body.json().status === "CONFIRMED");
+    });
+%}

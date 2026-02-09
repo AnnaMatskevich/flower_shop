@@ -1,0 +1,41 @@
+### Проверка API
+
+@host = http://localhost:8080
+
+### Категории
+GET {{host}}/api/categories
+
+### Товары
+GET {{host}}/api/products
+
+### Клиенты
+GET {{host}}/api/clients
+
+### Один товар
+GET {{host}}/api/products/1
+
+### Заказы
+GET {{host}}/api/orders
+
+### Создать заказ
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "deliveryAddr": "ул. Тестовая, 1",
+  "deliveryDate": "2025-02-15T14:00:00",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 5 }
+  ]
+}
+
+### Список заказов
+GET {{host}}/api/orders
+
+### Сменить статус заказа
+PATCH {{host}}/api/orders/1/status
+Content-Type: application/json
+
+{ "status": "CONFIRMED" }
